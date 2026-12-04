@@ -1,24 +1,24 @@
--- Criterio e: estructura de la base de datos (SQLite)
--- Relación 1:N -> un cuidador atiende a muchos animales; cada animal tiene un único cuidador.
--- Al volver a ejecutarlo, borra y recrea las tablas (primero la tabla "hija").
+PRAGMA foreign_keys = ON;
 
-DROP TABLE IF EXISTS animales;
-DROP TABLE IF EXISTS cuidadores;
+DROP TABLE IF EXISTS videojuegos;
+DROP TABLE IF EXISTS plataformas;
 
-CREATE TABLE cuidadores (
-    id       INTEGER PRIMARY KEY AUTOINCREMENT,
-    nombre   TEXT NOT NULL,
-    telefono TEXT
+CREATE TABLE plataformas (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+nombre TEXT NOT NULL UNIQUE,
+fabricante TEXT NOT NULL,
+anio_lanzamiento INTEGER NOT NULL CHECK (anio_lanzamiento >= 1970)
 );
 
-CREATE TABLE animales (
-    id          INTEGER PRIMARY KEY AUTOINCREMENT,
-    nombre      TEXT    NOT NULL,
-    especie     TEXT    NOT NULL,
-    estado      TEXT    NOT NULL DEFAULT 'EN_REFUGIO'
-                CHECK (estado IN ('EN_REFUGIO', 'ADOPTADO', 'EN_TRATAMIENTO')),
-    id_cuidador INTEGER NOT NULL,
-    FOREIGN KEY (id_cuidador) REFERENCES cuidadores (id)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT
+CREATE TABLE videojuegos (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+titulo TEXT NOT NULL,
+enero TEXT NOT NULL,
+precio REAL NOT NULL DEFAULT 0.0 CHECK (precio >= 0),
+estado TEXT NOT NULL DEFAULT 'DISPONIBLE'
+CHECK (estado IN ('DISPONIBLE', 'RESERVADO', 'AGOTADO')),
+id_plataforma INTEGER NOT NULL,
+FOREIGN KEY (id_plataforma) REFERENCES plataformas(id)
+ON UPDATE CASCADE
+ON DELETE RESTRICT
 );

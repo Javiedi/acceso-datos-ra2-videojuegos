@@ -1,11 +1,9 @@
--- Datos de prueba (valen para SQLite y MariaDB). Ejecutar DESPUES del esquema.
+INSERT INTO plataformas (nombre, fabricante, anio_lanzamiento) VALUES
+('PlayStation 5', 'Sony', 2020),
+('PC', 'Varios', 1981),
+('Nintendo Switch 2', 'Nintendo', 2025);
 
-INSERT INTO cuidadores (nombre, telefono) VALUES ('Lucia Romero', '600111222');
-INSERT INTO cuidadores (nombre, telefono) VALUES ('Carlos Vega', '600333444');
-INSERT INTO cuidadores (nombre, telefono) VALUES ('Marta Gil', NULL);
-
-INSERT INTO animales (nombre, especie, estado, id_cuidador) VALUES ('Boby', 'Canino', 'EN_REFUGIO', 1);
-INSERT INTO animales (nombre, especie, estado, id_cuidador) VALUES ('Luna', 'Felino', 'EN_REFUGIO', 1);
-INSERT INTO animales (nombre, especie, estado, id_cuidador) VALUES ('Nala', 'Felino', 'ADOPTADO', 2);
-INSERT INTO animales (nombre, especie, estado, id_cuidador) VALUES ('Rocky', 'Canino', 'EN_TRATAMIENTO', 2);
-INSERT INTO animales (nombre, especie, estado, id_cuidador) VALUES ('Pipo', 'Ave', 'EN_REFUGIO', 3);
+INSERT INTO videojuegos (titulo, genero, precio, estado, id_plataforma) VALUES
+('God of War Ragnarök', 'Acción', 59.99, 'DISPONIBLE', 1),
+('Cyberpunk 2077', 'RPG', 39.99, 'DISPONIBLE', 2),
+('Mario Kart World', 'Carreras', 69.99, 'RESERVADO', 3);

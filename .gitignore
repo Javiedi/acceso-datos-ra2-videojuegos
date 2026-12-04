@@ -1,2 +1,5 @@
-config.properties
-config.properties
+.idea/
+*.iml
+out/
+target/
+.DS_Store
